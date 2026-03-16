@@ -228,17 +228,17 @@ class DownloadFrame(wx.Frame):
         vbox.Add(hbox3, flag=wx.ALIGN_CENTER | wx.ALL, border=10)
 
         # 4. 进度显示
-        hbox4 = wx.BoxSizer(wx.HORIZONTAL)
-        lbl_progress = wx.StaticText(panel, label="下载进度：")
-        self.gauge = wx.Gauge(panel, range=100, size=(400, -1))
-        hbox4.Add(lbl_progress, flag=wx.ALIGN_CENTER | wx.RIGHT, border=10)
-        hbox4.Add(self.gauge, flag=wx.EXPAND)
-        vbox.Add(hbox4, flag=wx.EXPAND | wx.ALL, border=10)
+        # hbox4 = wx.BoxSizer(wx.HORIZONTAL)
+        # lbl_progress = wx.StaticText(panel, label="下载进度：")
+        # self.gauge = wx.Gauge(panel, range=100, size=(400, -1))
+        # hbox4.Add(lbl_progress, flag=wx.ALIGN_CENTER | wx.RIGHT, border=10)
+        # hbox4.Add(self.gauge, flag=wx.EXPAND)
+        # vbox.Add(hbox4, flag=wx.EXPAND | wx.ALL, border=10)
 
         # 5. 状态日志
         hbox5 = wx.BoxSizer(wx.HORIZONTAL)
         lbl_log = wx.StaticText(panel, label="状态：")
-        self.txt_log = wx.TextCtrl(panel, style=wx.TE_MULTILINE | wx.TE_READONLY, size=(400, 80))
+        self.txt_log = wx.TextCtrl(panel, style=wx.TE_MULTILINE | wx.TE_READONLY, size=(650, 120))
         hbox5.Add(lbl_log, flag=wx.ALIGN_TOP | wx.RIGHT, border=10)
         hbox5.Add(self.txt_log, flag=wx.EXPAND)
         vbox.Add(hbox5, flag=wx.EXPAND | wx.ALL, border=10)
@@ -277,7 +277,7 @@ class DownloadFrame(wx.Frame):
         # 禁用开始按钮，启用取消按钮
         self.btn_start.Disable()
         self.btn_cancel.Enable()
-        self.gauge.SetValue(0)
+        # self.gauge.SetValue(0)
         self.txt_log.Clear()
         self.txt_log.AppendText("开始下载，分辨率：" + self.choice_res.GetString(sel) + "\n")
 
@@ -296,9 +296,10 @@ class DownloadFrame(wx.Frame):
         """更新下载进度（主线程安全更新 UI）"""
         data = evt.data
         if data['type'] == 'progress':
+            # print(f"data progress is {data['progress']}")
             # 更新进度条和日志
             progress = float(data['progress']) if data['progress'].replace('.', '').isdigit() else 0
-            self.gauge.SetValue(int(progress))
+            # self.gauge.SetValue(int(progress))
             self.txt_log.AppendText(f"进度：{data['progress']}% | 速度：{data['speed']} | 剩余：{data['eta']}\n")
         elif data['type'] == 'finished':
             self.txt_log.AppendText(f"{data['msg']}\n")
